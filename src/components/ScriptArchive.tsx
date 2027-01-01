@@ -39,7 +39,7 @@ export function ScriptArchive({
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-wide text-[#57534E]">
-              Arsip Lengkap · Verifikasi Naskah
+              Arsip Lengkap · Naskah Asli &amp; Lanjutan
             </p>
             <h2
               id="naskah-heading"
@@ -145,6 +145,7 @@ export function ScriptArchive({
                   <div>
                     <p className="font-mono text-xs text-[#57534E] tabular-nums">
                       {act.roman}: {act.title} · {scene.label}
+                      {act.isContinuation ? ' · Lanjutan Kisah' : ''}
                     </p>
                     <h3 className="mt-1 font-display text-2xl font-semibold text-[#141311]">
                       {scene.setting}
@@ -162,7 +163,8 @@ export function ScriptArchive({
                 <div className="mt-5 max-w-2xl space-y-3.5">
                   {entries.map((entry, idx) => {
                     if (entry.type === 'narration') {
-                      const isEnd = entry.text.includes('TAMAT');
+                      const isEnd =
+                        entry.text.includes('TAMAT') || entry.text.includes('BERSAMBUNG');
                       return (
                         <p
                           key={idx}

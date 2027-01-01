@@ -3,10 +3,11 @@ import type { Scene } from '../data/scriptData';
 
 interface ComicFrame3DProps {
   scene: Scene;
+  totalScenes: number;
   showBubbles: boolean;
 }
 
-export function ComicFrame3D({ scene, showBubbles }: ComicFrame3DProps) {
+export function ComicFrame3D({ scene, totalScenes, showBubbles }: ComicFrame3DProps) {
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -61,7 +62,7 @@ export function ComicFrame3D({ scene, showBubbles }: ComicFrame3DProps) {
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
         <span>{visual.caption}</span>
         <span className="font-mono tabular-nums">
-          {scene.label} · {String(scene.number).padStart(2, '0')} / 12
+          {scene.label} · {String(scene.number).padStart(2, '0')} / {String(totalScenes).padStart(2, '0')}
         </span>
       </figcaption>
 

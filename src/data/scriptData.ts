@@ -41,6 +41,7 @@ export interface Act {
   coverImage: string;
   coverAlt: string;
   coverScale?: string;
+  isContinuation?: boolean;
   scenes: Scene[];
 }
 
@@ -55,7 +56,7 @@ export interface CharacterProfile {
   objectPosition?: string;
 }
 
-export const COVER_IMAGE = '/src/assets/images/cover_ratu_tidak_bertahta_1798799811926.jpg';
+export const COVER_IMAGE = '/src/assets/images/sampul_punokawan_adil_bersahaja_1798805108580.jpg';
 
 export const PLAY_ACTS: Act[] = [
   {
@@ -837,6 +838,437 @@ export const PLAY_ACTS: Act[] = [
           {
             type: 'narration',
             text: '— TAMAT —',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'babak-6',
+    roman: 'BABAK VI',
+    title: 'Kabar dari Desa Seberang',
+    summary: 'Beberapa bulan setelah dewan rakyat terbentuk, seorang kurir datang membawa kabar kekeringan di Desa Banyu Kering dan saudagar yang menimbun beras bersegel obor.',
+    coverImage: '/src/assets/images/adegan13_lumbung_rakyat_1798804792821.jpg',
+    coverAlt: 'Semar, Gareng, Petruk, dan Bagong menerima kurir muda di lumbung rakyat Karang Tirta saat Bu Tini menakar beras pagi hari',
+    isContinuation: true,
+    scenes: [
+      {
+        number: 13,
+        label: 'ADEGAN 13',
+        title: 'Lumbung Rakyat Karang Tirta',
+        setting: 'Lumbung rakyat Karang Tirta, pagi hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan13_lumbung_rakyat_1798804792821.jpg',
+          alt: 'Bu Tini menakar beras di lumbung rakyat terbuka sementara Semar, Gareng, Petruk, dan Bagong mendengarkan kurir desa seberang yang membawa tabung bambu retak',
+          caption: 'Ilustrasi 3D Lanjutan · Lumbung rakyat Karang Tirta, pagi hari.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'RAKA (KURIR)',
+              text: 'Sumur di Banyu Kering mengering sejak tiga pekan lalu, Kek. Beras dijual tiga kali lipat.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Kita tidak berangkat seperti raja pembawa sedekah. Kita datang untuk mendengar lebih dulu.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Pagi cerah di lumbung rakyat Karang Tirta. Pintu kayu terbuka lebar. Bu Tini menakar beras ke bakul warga sambil tersenyum. Gareng memeriksa catatan, Petruk menyiapkan caping, dan Bagong mengaduk sepanci bubur hangat.',
+          },
+          {
+            type: 'narration',
+            text: 'Seorang pemuda berdebu berlari masuk dan berlutut di depan Semar sambil memegang tabung bambu retak dan lipatan surat.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'RAKA (KURIR)',
+            stageDirection: 'terengah-engah',
+            text: 'Mohon maaf, Kek Semar. Saya Raka dari Desa Banyu Kering. Sumur kami mengering sejak tiga pekan lalu, dan beras di pasar dijual tiga kali lipat.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BU TINI',
+            stageDirection: 'menutup bakul beras, cemas',
+            text: 'Tiga kali lipat? Lalu dari mana warga mengambil makan?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'RAKA (KURIR)',
+            text: 'Mereka menggadaikan gelang, kerbau, bahkan surat tanah kepada Saudagar Wirya. Kalau tidak, anak-anak kami tidak makan.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'menulis cepat pada gulungan',
+            text: 'Saudagar Wirya… aku pernah melihat nama itu di arsip pelabuhan lama.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'menajamkan pandangan',
+            text: 'Jangan-jangan masih satu tangan dengan cap obor Adipati.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'mengangkat sendok kayu sambil menyeringai',
+            text: 'Kalau begitu kita berangkat sekarang, Kek. Eh… tapi boleh tunggu buburnya matang sebentar? Supaya langkah kita tidak goyang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'tersenyum lembut',
+            text: 'Makanlah dulu, Gong. Setelah itu kita berjalan ke sana. Kita tidak berangkat seperti raja pembawa sedekah. Kita datang untuk mendengar lebih dulu.',
+          },
+        ],
+      },
+      {
+        number: 14,
+        label: 'ADEGAN 14',
+        title: 'Jembatan Bambu',
+        setting: 'Jembatan bambu menuju Desa Banyu Kering, siang hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan14_jembatan_bambu_1798804796332.jpg',
+          alt: 'Semar berjalan tenang memimpin di jembatan bambu gantung tinggi, Petruk menunjuk kepulan debu di bukit seberang, Gareng memeriksa simpul tali, dan Bagong memeluk bungkusan ketela dengan wajah gugup',
+          caption: 'Ilustrasi 3D Lanjutan · Perjalanan melintasi jembatan bambu di atas sungai surut.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'BAGONG',
+              text: 'Kang Truk, tali ini bunyinya krek-krek… apakah ini menyapa atau mau pamit?',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Jembatan yang kuat bukan yang tidak pernah goyang, Ngger, melainkan yang tidak putus saat dua sisi saling menanggung.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Siang terik. Di atas jurang sungai yang nyaris surut, Semar, Petruk, Gareng, dan Bagong meniti jembatan bambu panjang menuju perbukitan kering di seberang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'memeluk bungkusan ketela bakar erat-erat, melirik ke bawah',
+            text: 'Kang Truk, tali ini bunyinya krek-krek… apakah ini menyapa atau mau pamit?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'menahan tawa sambil menunjuk bukit seberang',
+            text: 'Kalau kau tidak berhenti memeluk ketela sebesar karung begitu, jembatan ini yang minta ampun duluan, Gong.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'meraba simpul tali dengan teliti',
+            text: 'Simpulnya masih rapat. Tapi lihat di punggung bukit sana—debu tebal seperti iring-iringan pedati berat.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'wajah kembali serius',
+            text: 'Pedati beras di tengah musim kering. Sepertinya bukan datang untuk menolong.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            text: 'Padahal aku sudah berharap jembatan ini pendek saja. Ternyata jalannya sepanjang urusan perut.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'menoleh ke belakang sambil tersenyum tenang',
+            text: 'Jembatan yang kuat bukan yang tidak pernah goyang, Ngger, melainkan yang tidak putus saat dua sisi saling menanggung. Melangkahlah pelan, jangan tergesa.',
+          },
+        ],
+      },
+      {
+        number: 15,
+        label: 'ADEGAN 15',
+        title: 'Pasar Kering Banyu Kering',
+        setting: 'Pasar kering Desa Banyu Kering, sore hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan15_pasar_banyu_kering_1798804797731.jpg',
+          alt: 'Di pasar berdebu Banyu Kering, Saudagar Wirya berdiri di belakang karung beras bercap obor dan timbangan kuningan menolak Pak Karso, sementara Semar, Gareng, Petruk, dan Bagong mengamati',
+          caption: 'Ilustrasi 3D Lanjutan · Pasar kering Banyu Kering, sore hari.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'PETRUK',
+              text: 'Lihat di karung paling depan, Kek. Cap lilin merah bergambar obor.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'BAGONG',
+              text: 'Tuan, boleh tidak aku menimbang kejujuran Tuan? Kelihatannya ringan sekali.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Debu beterbangan di pasar Banyu Kering. Saudagar Wirya berdiri pongah di belakang tumpukan karung beras dan timbangan kuningan. Pak Karso, petani tua, mengulurkan bakul kecilnya dengan tangan gemetar.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PAK KARSO',
+            text: 'Beri saya setengah takar saja, Tuan. Cucu saya belum makan sejak pagi.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SAUDAGAR WIRYA',
+            stageDirection: 'mengibas tangan acuh',
+            text: 'Air langka, beras mahal. Kalau tak punya perak, tinggalkan saja surat ladangmu.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'melangkah maju dengan tenang',
+            text: 'Aneh sekali, Tuan. Orang lapar minta beras, kenapa yang Tuan timbang justru tanah hidupnya?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SAUDAGAR WIRYA',
+            stageDirection: 'mengerutkan kening',
+            text: 'Siapa kakek tua ini? Jangan ikut campur urusan dagang!',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'mencatat tenang pada gulungannya',
+            text: 'Tiga kali harga pasar. Dua puluh keluarga sudah menggadaikan barang sejak pekan lalu.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'menunjuk halus ke karung paling depan',
+            text: 'Lihat di karung paling depan, Kek. Cap lilin merah bergambar obor.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'bertolak pinggang sambil menyeringai lebar',
+            text: 'Tuan, boleh tidak aku menimbang kejujuran Tuan? Kelihatannya ringan sekali, tidak sampai satu ons.',
+          },
+          {
+            type: 'narration',
+            text: 'Beberapa warga yang berdiri di sekeliling pasar menahan senyum. Saudagar Wirya terdiam gugup lalu segera menutup karung bersegel obor itu.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'babak-7',
+    roman: 'BABAK VII',
+    title: 'Jembatan di Atas Karang Tirta',
+    summary: 'Di balik bukit utara terungkap penyebab kekeringan Banyu Kering. Semar dan ketiga anaknya membuka aliran air tanpa kekerasan dan mempertemukan dua desa.',
+    coverImage: '/src/assets/images/adegan17_pertemuan_dua_desa_1798804799634.jpg',
+    coverAlt: 'Warga Karang Tirta dan Banyu Kering berkumpul bahagia di sepanjang saluran air jernih bersama Semar, Gareng, Petruk, Bagong, dan Saudagar Wirya yang menunduk',
+    isContinuation: true,
+    scenes: [
+      {
+        number: 16,
+        label: 'ADEGAN 16',
+        title: 'Sumber Mata Air Bukit Utara',
+        setting: 'Sumber mata air bukit utara, malam hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan16_mata_air_bukit_1798804799479.jpg',
+          alt: 'Di bawah cahaya bulan biru dan lentera, Semar, Petruk, Gareng, dan Bagong bersembunyi di balik batu berlumut mengamati bendungan kayu bergembok obor yang dijaga satu pengawal mengantuk',
+          caption: 'Ilustrasi 3D Lanjutan · Bendungan rahasia di mata air bukit utara, malam hari.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'PETRUK',
+              text: 'Inilah sebabnya Banyu Kering tak pernah dapat air. Alirannya sengaja ditutup di sini.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Kebenaran itu seperti air, Ngger. Begitu celahnya terbuka, ia akan mengalir sendiri.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Malam diterangi bulan perak dan cahaya hangat satu lentera minyak. Di balik batu berlumut, Semar dan ketiga anaknya menemukan bendungan kayu yang menutup aliran mata air. Seorang penjaga mengantuk bersandar dekat perapian.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'berbisik sambil menunjuk pintu air',
+            text: 'Inilah sebabnya Banyu Kering tak pernah dapat air. Alirannya sengaja ditutup di sini.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'memeriksa gembok kuningan di tiang',
+            text: 'Gemboknya sama persis dengan cap obor di karung Saudagar Wirya.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'mengangkat satu jari sambil tersenyum jahil',
+            text: 'Biar aku yang maju. Aku bawa dua ketela hangat—penjaga yang mengantuk tak pernah bisa menolak bau makanan.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'menggeleng pelan tapi tersenyum',
+            text: 'Asal jangan kau makan sendiri sebelum sampai di sana, Gong.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'menatap permukaan air yang berkilau',
+            text: 'Lakukan tanpa melukai siapa pun. Kebenaran itu seperti air, Ngger. Begitu celahnya terbuka, ia akan mengalir sendiri.',
+          },
+        ],
+      },
+      {
+        number: 17,
+        label: 'ADEGAN 17',
+        title: 'Pertemuan Dua Desa',
+        setting: 'Pelataran perbatasan dua desa, pagi hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan17_pertemuan_dua_desa_1798804799634.jpg',
+          alt: 'Matahari pagi menyinari pelataran batu di antara dua desa saat air jernih mengalir kembali di saluran, warga bersukacita, Bagong berbagi ketela dengan anak-anak, dan Saudagar Wirya menunduk menyesal',
+          caption: 'Ilustrasi 3D Lanjutan · Air mengalir kembali di perbatasan Karang Tirta dan Banyu Kering.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'SAUDAGAR WIRYA',
+              text: 'Saya malu… saya kira untung besar datang dari menutup pintu orang lain.',
+              position: 'top-right',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Pasar yang adil tidak membuat pedagang miskin, Tuan. Ia justru membuat semua orang sanggup pulang dengan kenyang.',
+              position: 'bottom-left',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Matahari pagi menyinari pelataran batu perbatasan. Air jernih kembali mengalir deras di saluran irigasi. Warga Karang Tirta dan Banyu Kering berdiri berdampingan. Bu Tini menggendong anaknya yang tertawa, sementara Bagong membagikan ketela hangat kepada anak-anak desa.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PAK KARSO',
+            stageDirection: 'menyentuh air jernih dengan mata berkaca-kaca',
+            text: 'Akhirnya air pulang ke sawah kami. Terima kasih, Kek Semar.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'membuka gulungan catatan di depan semua warga',
+            text: 'Semua surat gadai dan daftar timbangan sudah dicatat terbuka. Selisihnya kita kembalikan di hadapan kedua desa.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'tersenyum di dekat pintu air',
+            text: 'Dan setiap bulan, wakil dari Karang Tirta dan Banyu Kering akan memeriksa saluran bersama. Tak ada lagi pintu yang terkunci diam-diam.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SAUDAGAR WIRYA',
+            stageDirection: 'menunduk hormat di samping karung terbuka dan timbangan yang diturunkan',
+            text: 'Saya malu… saya kira untung besar datang dari menutup pintu orang lain. Mulai hari ini, surat-surat itu saya kembalikan.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'menempatkan tangan lembut di dada',
+            text: 'Pasar yang adil tidak membuat pedagang miskin, Tuan. Ia justru membuat semua orang sanggup pulang dengan kenyang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'tertawa lebar di antara anak-anak',
+            text: 'Kalau semua pulang kenyang, berarti tugasku yang paling berat sudah selesai!',
+          },
+        ],
+      },
+      {
+        number: 18,
+        label: 'ADEGAN 18',
+        title: 'Bukit Bintang di Atas Dua Kampung',
+        setting: 'Bukit kecil di antara dua kampung, malam hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan18_bukit_bintang_1798804799166.jpg',
+          alt: 'Di bawah langit malam berbintang, Semar, Gareng, Petruk, dan Bagong duduk di tikar bambu menikmati teh jahe hangat dan ketela bakar memandangi cahaya dua kampung yang terhubung sungai',
+          caption: 'Ilustrasi 3D Lanjutan · Penutup Babak VII — Dua kampung bersatu di bawah langit bintang.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'GARENG',
+              text: 'Halaman catatanku masih banyak yang kosong, Kek. Sepertinya jalan kita belum selesai.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Selama masih ada warga yang mau berbagi air dan kejujuran, takhta apa pun tak pernah kita butuhkan.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Malam hening di atas bukit. Di bawah sana, cahaya lampu minyak dari Karang Tirta dan Banyu Kering berkilau di dua sisi sungai yang mengalir tenang. Di atas tikar bambu, Semar menyeruput wedang jahe hangat bersama ketiga anaknya.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'menggigit ketela bakar sambil tertawa puas',
+            text: 'Kek, kalau setiap perjalanan ujungnya teh hangat dan ketela bakar seperti ini, besok aku siap jalan lagi!',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'bersandar santai menatap bintang',
+            text: 'Kira-kira kita bakal benar-benar istirahat suatu hari nanti tidak ya, Kek?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'menggulung catatannya sambil tersenyum',
+            text: 'Halaman catatanku masih banyak yang kosong, Kek. Sepertinya jalan kita belum selesai.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'tersenyum hangat memandang lampu kedua kampung',
+            text: 'Selama masih ada warga yang mau berbagi air dan kejujuran, takhta apa pun tak pernah kita butuhkan. Di mana pun ada suara kecil yang perlu didengar, di situlah tempat kita.',
+          },
+          {
+            type: 'narration',
+            text: 'Kunang-kunang menari pelan di sekitar tikar bambu. Angin malam membawa tawa hangat keempatnya menyusuri lembah.',
+          },
+          {
+            type: 'narration',
+            text: '— BERSAMBUNG —',
           },
         ],
       },

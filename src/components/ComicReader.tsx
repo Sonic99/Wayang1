@@ -53,14 +53,16 @@ export function ComicReader({
     <section
       id="komik-3d"
       aria-labelledby="reader-heading"
-      className="border-t border-[#141311]/10 py-16 lg:py-24"
+      className="scroll-mt-16 border-t border-[#141311]/10 py-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Section header + thin progress line */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-wide text-[#57534E]">
-              Komik 3D Interaktif · Sesuai Naskah Asli
+              {current.act.isContinuation
+                ? 'Komik 3D Interaktif · Lanjutan Kisah'
+                : 'Komik 3D Interaktif · Sesuai Naskah Asli'}
             </p>
             <h2
               id="reader-heading"
@@ -143,28 +145,43 @@ export function ComicReader({
         {/* Active spread: 3D comic frame + verbatim dialogue rail */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <ComicFrame3D scene={current.scene} showBubbles={showBubbles} />
+            <ComicFrame3D
+              scene={current.scene}
+              totalScenes={allScenes.length}
+              showBubbles={showBubbles}
+            />
 
             {/* Scene switcher strip inside reader */}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#141311]/10 pt-5">
-              <div className="flex flex-wrap items-center gap-1.5" aria-label="Pilih Adegan">
-                {allScenes.map(({ scene }) => {
+              <div className="flex flex-wrap items-center gap-1" aria-label="Pilih Adegan">
+                {allScenes.map(({ act, scene }, idx) => {
                   const active = scene.number === current.scene.number;
+                  const startsContinuation =
+                    act.isContinuation && (idx === 0 || !allScenes[idx - 1].act.isContinuation);
                   return (
-                    <button
-                      key={scene.number}
-                      type="button"
-                      onClick={() => onSelectScene(scene.number)}
-                      aria-label={`Buka Adegan ${scene.number}: ${scene.title}`}
-                      aria-current={active ? 'page' : undefined}
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-md font-mono text-xs tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
-                        active
-                          ? 'bg-[#141311] text-[#FAF9F6] font-medium'
-                          : 'bg-[#F1EFE9] text-[#57534E] hover:bg-[#E4E0D5] hover:text-[#141311]'
-                      }`}
-                    >
-                      {scene.number}
-                    </button>
+                    <div key={scene.number} className="flex items-center">
+                      {startsContinuation && (
+                        <span
+                          aria-hidden="true"
+                          className="mx-1.5 h-5 w-px bg-[#141311]/20"
+                        />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onSelectScene(scene.number)}
+                        aria-label={`Buka Adegan ${scene.number}: ${scene.title}`}
+                        aria-current={active ? 'page' : undefined}
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                          active
+                            ? 'bg-[#141311] text-[#FAF9F6] font-medium'
+                            : act.isContinuation
+                              ? 'bg-[#E9EEF5] text-[#1E3A5F] hover:bg-[#D5E0EE]'
+                              : 'bg-[#F1EFE9] text-[#57534E] hover:bg-[#E4E0D5] hover:text-[#141311]'
+                        }`}
+                      >
+                        {scene.number}
+                      </button>
+                    </div>
                   );
                 })}
               </div>
@@ -204,7 +221,8 @@ export function ComicReader({
             <div className="mt-5 max-h-[520px] space-y-4 overflow-y-auto pr-2">
               {current.scene.entries.map((entry, idx) => {
                 if (entry.type === 'narration') {
-                  const isEnd = entry.text.includes('TAMAT');
+                  const isEnd =
+                    entry.text.includes('TAMAT') || entry.text.includes('BERSAMBUNG');
                   return (
                     <p
                       key={idx}
@@ -241,50 +259,103 @@ export function ComicReader({
           </aside>
         </div>
 
-        {/* All 5 acts visual overview */}
+        {/* All acts visual overview split cleanly: Naskah Asli + Lanjutan Kisah */}
         <div className="mt-16 border-t border-[#141311]/10 pt-10">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-display text-xl font-semibold text-[#141311]">
-              Galeri Lima Babak
+              Galeri Semua Babak
             </h3>
             <span className="font-mono text-xs text-[#57534E] tabular-nums">
               {acts.length} babak · {allScenes.length} adegan
             </span>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {acts.map((act) => {
-              const isActive = act.id === current.act.id;
-              return (
-                <button
-                  key={act.id}
-                  type="button"
-                  onClick={() => onSelectScene(act.scenes[0].number)}
-                  className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
-                    isActive
-                      ? 'border-[#1E3A5F] bg-[#F1EFE9]'
-                      : 'border-[#141311]/10 bg-[#FAF9F6] hover:border-[#141311]/30'
-                  }`}
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#171614]">
-                    <img
-                      src={act.coverImage}
-                      alt={act.coverAlt}
-                      referrerPolicy="no-referrer"
-                      className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${act.coverScale ?? ''}`}
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-3.5">
-                    <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
-                      {act.roman} · {act.scenes.length} adegan
-                    </span>
-                    <span className="mt-1 font-display text-sm font-semibold leading-snug text-[#141311]">
-                      {act.title}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+
+          <p className="mt-5 font-mono text-[11px] tracking-wide text-[#57534E]">
+            Naskah Asli · Babak I–V
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {acts
+              .filter((act) => !act.isContinuation)
+              .map((act) => {
+                const isActive = act.id === current.act.id;
+                return (
+                  <button
+                    key={act.id}
+                    type="button"
+                    onClick={() => onSelectScene(act.scenes[0].number)}
+                    className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                      isActive
+                        ? 'border-[#1E3A5F] bg-[#F1EFE9]'
+                        : 'border-[#141311]/10 bg-[#FAF9F6] hover:border-[#141311]/30'
+                    }`}
+                  >
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#171614]">
+                      <img
+                        src={act.coverImage}
+                        alt={act.coverAlt}
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${act.coverScale ?? ''}`}
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-3.5">
+                      <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                        {act.roman} · {act.scenes.length} adegan
+                      </span>
+                      <span className="mt-1 font-display text-sm font-semibold leading-snug text-[#141311]">
+                        {act.title}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
           </div>
+
+          {acts.some((act) => act.isContinuation) && (
+            <>
+              <p className="mt-8 font-mono text-[11px] tracking-wide text-[#1E3A5F]">
+                Lanjutan Kisah · Babak VI–VII
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {acts
+                  .filter((act) => act.isContinuation)
+                  .map((act) => {
+                    const isActive = act.id === current.act.id;
+                    return (
+                      <button
+                        key={act.id}
+                        type="button"
+                        onClick={() => onSelectScene(act.scenes[0].number)}
+                        className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-all duration-200 sm:flex-row focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                          isActive
+                            ? 'border-[#1E3A5F] bg-[#F1EFE9]'
+                            : 'border-[#141311]/10 bg-[#FAF9F6] hover:border-[#141311]/30'
+                        }`}
+                      >
+                        <div className="aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#171614] sm:w-48">
+                          <img
+                            src={act.coverImage}
+                            alt={act.coverAlt}
+                            referrerPolicy="no-referrer"
+                            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${act.coverScale ?? ''}`}
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col justify-center p-4">
+                          <span className="font-mono text-[11px] text-[#1E3A5F] tabular-nums">
+                            {act.roman} · {act.scenes.length} adegan · Lanjutan
+                          </span>
+                          <span className="mt-1 font-display text-base font-semibold leading-snug text-[#141311]">
+                            {act.title}
+                          </span>
+                          <span className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+                            {act.summary}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>
