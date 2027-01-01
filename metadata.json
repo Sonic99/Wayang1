@@ -1,0 +1,6 @@
+{
+  "name": "Ratu yang Tidak Bertahta — Komik 3D",
+  "description": "Komik 3D interaktif dan arsip naskah asli lima babak kisah Semar dan Punakawan: Ratu yang Tidak Bertahta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
