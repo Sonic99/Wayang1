@@ -7,6 +7,7 @@
 
   --color-canvas: #faf9f6;
   --color-surface: #f1efe9;
+  --color-desk: #e9e4d9;
   --color-ink: #141311;
   --color-ink-muted: #57534e;
   --color-accent: #1e3a5f;
@@ -44,13 +45,261 @@
     transform: translateZ(26px);
   }
 
+  /* Tactile linen drafting desk for the interactive book */
+  .book-desk {
+    background-color: #ebe6db;
+    background-image:
+      radial-gradient(ellipse 75% 65% at 50% 42%, rgba(255, 253, 247, 0.72) 0%, rgba(235, 230, 219, 0.15) 60%, rgba(196, 187, 170, 0.45) 100%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(20, 19, 17, 0.015) 0px,
+        rgba(20, 19, 17, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  .book-perspective {
+    perspective: 2400px;
+  }
+
+  .book-preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .book-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .book-face-back {
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .book-paper {
+    background-color: #fbfaf6;
+    background-image: linear-gradient(
+      90deg,
+      rgba(20, 19, 17, 0.025) 0%,
+      rgba(255, 255, 255, 0) 8%,
+      rgba(255, 255, 255, 0) 92%,
+      rgba(20, 19, 17, 0.025) 100%
+    );
+  }
+
+  .book-paper-left {
+    background:
+      linear-gradient(
+        to left,
+        rgba(20, 19, 17, 0.11) 0%,
+        rgba(20, 19, 17, 0.04) 4%,
+        rgba(255, 255, 255, 0) 14%,
+        rgba(255, 255, 255, 0) 96%,
+        rgba(20, 19, 17, 0.03) 100%
+      ),
+      #fbfaf6;
+  }
+
+  .book-paper-right {
+    background:
+      linear-gradient(
+        to right,
+        rgba(20, 19, 17, 0.12) 0%,
+        rgba(20, 19, 17, 0.045) 4.5%,
+        rgba(255, 255, 255, 0) 15%,
+        rgba(255, 255, 255, 0) 96%,
+        rgba(20, 19, 17, 0.03) 100%
+      ),
+      #fbfaf6;
+  }
+
+  .book-linen-cover {
+    background-color: #172436;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 4%,
+        rgba(0, 0, 0, 0.22) 7.5%,
+        rgba(255, 255, 255, 0.02) 11%,
+        rgba(0, 0, 0, 0) 22%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  .book-spine-shadow {
+    background: linear-gradient(
+      90deg,
+      rgba(20, 19, 17, 0) 0%,
+      rgba(20, 19, 17, 0.09) 35%,
+      rgba(20, 19, 17, 0.24) 50%,
+      rgba(20, 19, 17, 0.09) 65%,
+      rgba(20, 19, 17, 0) 100%
+    );
+  }
+
+  .book-edge-left {
+    box-shadow:
+      -3px 0 0 #ece8de,
+      -4px 0 0 #d6d0c4,
+      -7px 0 0 #f4f1ea,
+      -8px 0 0 #cbc3b4,
+      -11px 0 0 #ebe6dc,
+      -12px 0 0 #1e2a3a;
+  }
+
+  .book-edge-right {
+    box-shadow:
+      3px 0 0 #ece8de,
+      4px 0 0 #d6d0c4,
+      7px 0 0 #f4f1ea,
+      8px 0 0 #cbc3b4,
+      11px 0 0 #ebe6dc,
+      12px 0 0 #1e2a3a;
+  }
+
+  .book-edges-both {
+    box-shadow:
+      -3px 0 0 #ece8de,
+      -4px 0 0 #d6d0c4,
+      -6px 0 0 #f4f1ea,
+      -7px 0 0 #c6beae,
+      3px 0 0 #ece8de,
+      4px 0 0 #d6d0c4,
+      6px 0 0 #f4f1ea,
+      7px 0 0 #c6beae;
+  }
+
+  .book-shadow {
+    box-shadow:
+      0 28px 65px -20px rgba(20, 19, 17, 0.34),
+      0 12px 26px -10px rgba(20, 19, 17, 0.18);
+  }
+
+  @keyframes flipPageForward {
+    0% {
+      transform: rotateY(0deg);
+    }
+    45% {
+      transform: rotateY(-88deg);
+    }
+    100% {
+      transform: rotateY(-180deg);
+    }
+  }
+
+  @keyframes flipPageBackward {
+    0% {
+      transform: rotateY(0deg);
+    }
+    45% {
+      transform: rotateY(88deg);
+    }
+    100% {
+      transform: rotateY(180deg);
+    }
+  }
+
+  @keyframes flipSheen {
+    0% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 0.24;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideInRightSoft {
+    0% {
+      opacity: 0.35;
+      transform: translateX(26px) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes slideInLeftSoft {
+    0% {
+      opacity: 0.35;
+      transform: translateX(-26px) scale(0.985);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  .animate-flip-forward {
+    transform-origin: left center;
+    animation: flipPageForward 680ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  }
+
+  .animate-flip-backward {
+    transform-origin: right center;
+    animation: flipPageBackward 680ms cubic-bezier(0.32, 0.06, 0.22, 1) forwards;
+  }
+
+  .animate-flip-sheen {
+    animation: flipSheen 680ms ease-in-out forwards;
+  }
+
+  .animate-slide-next {
+    animation: slideInRightSoft 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-slide-prev {
+    animation: slideInLeftSoft 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Custom refined scrollbar inside book pages */
+  .book-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .book-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .book-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(20, 19, 17, 0.18);
+    border-radius: 9999px;
+  }
+  .book-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(30, 58, 95, 0.38);
+  }
+
+  /* Hide scrollbars cleanly in horizontal thumbnail strip */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
 
-    .comic-card-3d {
-      transition: none;
+    .comic-card-3d,
+    .animate-flip-forward,
+    .animate-flip-backward,
+    .animate-slide-next,
+    .animate-slide-prev {
+      animation: none !important;
+      transition: none !important;
       transform: none !important;
     }
   }

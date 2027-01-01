@@ -10,37 +10,38 @@ import {
   getUniqueSpeakers,
 } from './scriptHelpers';
 
-test('contains 5 original acts and 2 continuation acts totaling 18 scenes in order', () => {
-  assert.equal(PLAY_ACTS.length, 7);
+test('contains 5 original acts and 4 continuation acts totaling 24 scenes in order', () => {
+  assert.equal(PLAY_ACTS.length, 9);
   assert.equal(PLAY_ACTS.filter((a) => !a.isContinuation).length, 5);
-  assert.equal(PLAY_ACTS.filter((a) => a.isContinuation).length, 2);
+  assert.equal(PLAY_ACTS.filter((a) => a.isContinuation).length, 4);
   const scenes = getAllScenes(PLAY_ACTS);
-  assert.equal(scenes.length, 18);
+  assert.equal(scenes.length, 24);
   assert.deepEqual(
     scenes.map((s) => s.scene.number),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    Array.from({ length: 24 }, (_, idx) => idx + 1)
   );
 });
 
-test('continuation scenes 13-18 each have a unique 3D image asset', () => {
+test('continuation scenes 13-24 each have a unique 3D image asset', () => {
   const continuationScenes = getAllScenes(PLAY_ACTS).filter((s) => s.act.isContinuation);
-  assert.equal(continuationScenes.length, 6);
+  assert.equal(continuationScenes.length, 12);
   const uniqueSrcs = new Set(continuationScenes.map((s) => s.scene.visual.src));
-  assert.equal(uniqueSrcs.size, 6);
+  assert.equal(uniqueSrcs.size, 12);
 });
 
 test('getAdjacentScene navigates sequentially and bounds at ends', () => {
   assert.equal(getAdjacentScene(PLAY_ACTS, 1, 'prev'), null);
   assert.equal(getAdjacentScene(PLAY_ACTS, 1, 'next')?.scene.number, 2);
   assert.equal(getAdjacentScene(PLAY_ACTS, 12, 'next')?.scene.number, 13);
-  assert.equal(getAdjacentScene(PLAY_ACTS, 18, 'next'), null);
-  assert.equal(getAdjacentScene(PLAY_ACTS, 18, 'prev')?.scene.number, 17);
+  assert.equal(getAdjacentScene(PLAY_ACTS, 18, 'next')?.scene.number, 19);
+  assert.equal(getAdjacentScene(PLAY_ACTS, 24, 'next'), null);
+  assert.equal(getAdjacentScene(PLAY_ACTS, 24, 'prev')?.scene.number, 23);
 });
 
 test('computeReadingProgress returns bounded integer percentage', () => {
-  assert.equal(computeReadingProgress(1, 18), 6);
-  assert.equal(computeReadingProgress(9, 18), 50);
-  assert.equal(computeReadingProgress(18, 18), 100);
+  assert.equal(computeReadingProgress(1, 24), 4);
+  assert.equal(computeReadingProgress(12, 24), 50);
+  assert.equal(computeReadingProgress(24, 24), 100);
   assert.equal(computeReadingProgress(0, 0), 0);
 });
 
@@ -58,6 +59,9 @@ test('getUniqueSpeakers includes core and continuation characters', () => {
     'RAKA (KURIR)',
     'SAUDAGAR WIRYA',
     'PAK KARSO',
+    'MBOK SARI',
+    'PAK BAMBANG',
+    'JURAGAN KARTA',
   ]) {
     assert.ok(speakers.includes(name), `Expected speaker ${name}`);
   }
@@ -76,6 +80,9 @@ test('filterScriptEntries matches speaker and verbatim quote accurately', () => 
   const byNewSpeaker = filterScriptEntries(PLAY_ACTS, '', 'SAUDAGAR WIRYA');
   assert.equal(byNewSpeaker.length, 2);
 
+  const byCoastalSpeaker = filterScriptEntries(PLAY_ACTS, '', 'MBOK SARI');
+  assert.equal(byCoastalSpeaker.length, 2);
+
   const noMatch = filterScriptEntries(PLAY_ACTS, 'kalimat_tidak_ada_xyz', 'SEMUA');
   assert.equal(noMatch.length, 0);
 });
@@ -90,6 +97,6 @@ test('adegan 9 preserves exact original reference note', () => {
 
 test('countDialoguesBySpeaker counts Semar as the most frequent speaker', () => {
   const counts = countDialoguesBySpeaker(PLAY_ACTS);
-  assert.ok(counts['SEMAR'] > 20);
-  assert.ok(counts['BAGONG'] >= 10);
+  assert.ok(counts['SEMAR'] > 25);
+  assert.ok(counts['BAGONG'] >= 15);
 });

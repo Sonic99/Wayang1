@@ -151,42 +151,60 @@ export function ComicReader({
               showBubbles={showBubbles}
             />
 
-            {/* Scene switcher strip inside reader */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#141311]/10 pt-5">
-              <div className="flex flex-wrap items-center gap-1" aria-label="Pilih Adegan">
-                {allScenes.map(({ act, scene }, idx) => {
-                  const active = scene.number === current.scene.number;
-                  const startsContinuation =
-                    act.isContinuation && (idx === 0 || !allScenes[idx - 1].act.isContinuation);
-                  return (
-                    <div key={scene.number} className="flex items-center">
-                      {startsContinuation && (
-                        <span
-                          aria-hidden="true"
-                          className="mx-1.5 h-5 w-px bg-[#141311]/20"
-                        />
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => onSelectScene(scene.number)}
-                        aria-label={`Buka Adegan ${scene.number}: ${scene.title}`}
-                        aria-current={active ? 'page' : undefined}
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
-                          active
-                            ? 'bg-[#141311] text-[#FAF9F6] font-medium'
-                            : act.isContinuation
-                              ? 'bg-[#E9EEF5] text-[#1E3A5F] hover:bg-[#D5E0EE]'
+            {/* Scene switcher strip inside reader — cleanly separated Original vs Continuation */}
+            <div className="mt-6 flex flex-col gap-4 border-t border-[#141311]/10 pt-5">
+              <div className="space-y-2" aria-label="Pilih Adegan">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {allScenes
+                    .filter(({ act }) => !act.isContinuation)
+                    .map(({ scene }) => {
+                      const active = scene.number === current.scene.number;
+                      return (
+                        <button
+                          key={scene.number}
+                          type="button"
+                          onClick={() => onSelectScene(scene.number)}
+                          aria-label={`Buka Adegan ${scene.number}: ${scene.title}`}
+                          aria-current={active ? 'page' : undefined}
+                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                            active
+                              ? 'bg-[#141311] text-[#FAF9F6] font-medium'
                               : 'bg-[#F1EFE9] text-[#57534E] hover:bg-[#E4E0D5] hover:text-[#141311]'
-                        }`}
-                      >
-                        {scene.number}
-                      </button>
-                    </div>
-                  );
-                })}
+                          }`}
+                        >
+                          {scene.number}
+                        </button>
+                      );
+                    })}
+                </div>
+                {allScenes.some(({ act }) => act.isContinuation) && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {allScenes
+                      .filter(({ act }) => act.isContinuation)
+                      .map(({ scene }) => {
+                        const active = scene.number === current.scene.number;
+                        return (
+                          <button
+                            key={scene.number}
+                            type="button"
+                            onClick={() => onSelectScene(scene.number)}
+                            aria-label={`Buka Adegan ${scene.number}: ${scene.title}`}
+                            aria-current={active ? 'page' : undefined}
+                            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[11px] tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] ${
+                              active
+                                ? 'bg-[#141311] text-[#FAF9F6] font-medium'
+                                : 'bg-[#E9EEF5] text-[#1E3A5F] hover:bg-[#D5E0EE]'
+                            }`}
+                          >
+                            {scene.number}
+                          </button>
+                        );
+                      })}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-2 pt-1">
                 <button
                   type="button"
                   disabled={!prevScene}
@@ -310,10 +328,14 @@ export function ComicReader({
               })}
           </div>
 
-          {acts.some((act) => act.isContinuation) && (
+          {acts.some((act) => act.isContinuation) && (() => {
+            const continuationActs = acts.filter((act) => act.isContinuation);
+            const firstRoman = continuationActs[0].roman.replace(/^BABAK\s+/i, '');
+            const lastRoman = continuationActs[continuationActs.length - 1].roman.replace(/^BABAK\s+/i, '');
+            return (
             <>
               <p className="mt-8 font-mono text-[11px] tracking-wide text-[#1E3A5F]">
-                Lanjutan Kisah · Babak VI–VII
+                Lanjutan Kisah · Babak {firstRoman}–{lastRoman}
               </p>
               <div className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {acts
@@ -355,7 +377,8 @@ export function ComicReader({
                   })}
               </div>
             </>
-          )}
+            );
+          })()}
         </div>
       </div>
     </section>

@@ -1274,6 +1274,396 @@ export const PLAY_ACTS: Act[] = [
       },
     ],
   },
+  {
+    id: 'babak-8',
+    roman: 'BABAK VIII',
+    title: 'Pasar Malam Cahaya',
+    summary: 'Di pesisir Kampung Teluk Teduh, para pengrajin dan nelayan terancam gulung tikar oleh monopoli lampu minyak. Semar dan ketiga anaknya menghidupkan pasar malam tanpa sewa dengan lentera buatan warga.',
+    coverImage: '/src/assets/images/adegan21_pasar_malam_cahaya_1798806405977.jpg',
+    coverAlt: 'Pasar malam tepi pantai Teluk Teduh bersinar oleh puluhan lentera batok kelapa buatan warga bersama Semar, Gareng, Petruk, Bagong, dan Juragan Karta yang tertegun',
+    isContinuation: true,
+    scenes: [
+      {
+        number: 19,
+        label: 'ADEGAN 19',
+        title: 'Dermaga Teluk Teduh',
+        setting: 'Dermaga kayu Teluk Teduh, senja hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan19_dermaga_teluk_teduh_1798806403506.jpg',
+          alt: 'Di dermaga kayu Teluk Teduh saat senja jingga, Mbok Sari memegang lentera kecil dan Pak Bambang berbincang dengan Semar, Gareng, Petruk, dan Bagong di dekat perahu yang dihalangi tali tambang dan tiang lampu besi',
+          caption: 'Ilustrasi 3D Lanjutan · Dermaga kayu Kampung Teluk Teduh, senja hari.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'MBOK SARI',
+              text: 'Minyak kelapa diborong semua, Kek. Hanya lapak yang sanggup bayar sewa lampu besi yang boleh buka malam.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Gelap hanya terasa berat kalau kita lupa bahwa setiap orang bisa menyalakan pelitanya sendiri.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Senja berwarna koral di dermaga kayu Kampung Teluk Teduh. Perahu-perahu kecil nelayan tertambat di balik tali tambang dekat tiang lampu besi tinggi. Mbok Sari memegang lentera bambu kecil di samping Pak Bambang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'MBOK SARI',
+            stageDirection: 'menghela napas pelan',
+            text: 'Minyak kelapa diborong semua oleh Juragan Karta, Kek. Hanya lapak yang sanggup bayar sewa lampu besi yang boleh buka malam.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PAK BAMBANG',
+            text: 'Kalau pasar malam sepi, ikan tangkapan kami tak laku sebelum pagi. Perahu pun akhirnya cuma diam di dermaga.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'melirik tiang lampu besi dan tali tambang',
+            text: 'Lihat itu, dermaganya tidak sedang diperbaiki. Talinya cuma dipasang supaya perahu warga tidak lewat.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'menatap warung pisang goreng yang mulai tutup',
+            text: 'Astaga, warung pisang gorengnya ikut tutup sebelum magrib? Ini sudah kejahatan tingkat tinggi terhadap perut, Kang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'membuka gulungan catatan',
+            text: 'Berapa banyak warga yang masih menyimpan batok kelapa dan sumbu kain di rumah, Mbok?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'tersenyum teduh memandang cakrawala',
+            text: 'Gelap hanya terasa berat kalau kita lupa bahwa setiap orang bisa menyalakan pelitanya sendiri. Malam ini kita tidak membeli cahaya—kita merangkainya bersama.',
+          },
+        ],
+      },
+      {
+        number: 20,
+        label: 'ADEGAN 20',
+        title: 'Bengkel Tenun dan Lentera',
+        setting: 'Bengkel sederhana Mbok Sari, malam hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan20_bengkel_lentera_1798806406667.jpg',
+          alt: 'Di dalam bengkel bambu hangat diterangi lampu batok kelapa, Semar dan Mbok Sari tersenyum, Gareng menggambar sketsa sumbu hemat, Petruk memeriksa miniatur perahu, dan Bagong menggembungkan pipi dekat api lentera',
+          caption: 'Ilustrasi 3D Lanjutan · Bengkel lentera bambu dan batok kelapa Mbok Sari, malam hari.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'GARENG',
+              text: 'Dengan sumbu tipis dan tutup bambu ini, satu takar minyak bisa menyala dua kali lebih lama.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'BAGONG',
+              text: 'Aku cuma mau memastikan apinya tahan angin laut… eh, ternyata nafasku lebih kuat dari angin!',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Di dalam bengkel bambu Mbok Sari, puluhan lentera batok kelapa dan rangka bambu menyala hangat. Di luar jendela, bintang bertaburan di atas laut tenang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'MBOK SARI',
+            stageDirection: 'memegang rangka lentera bambu',
+            text: 'Bambu dan batok kelapa banyak di pesisir, Kek. Tapi kami khawatir lampunya cepat padam tertiup angin pantai.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'menggambar sketsa sumbu dengan arang di atas gulungan',
+            text: 'Dengan sumbu tipis dan tutup bambu ini, satu takar minyak bisa menyala dua kali lebih lama dan aman dari angin.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'mengamati miniatur perahu kayu di meja',
+            text: 'Kalau lenteranya kita gantung silang di atas alun-alun pantai, warga tidak perlu menyewa satu pun tiang besi Juragan.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'menggembungkan pipi terlalu dekat ke nyala lentera batok',
+            text: 'Fuuuh—eh! Aku cuma mau memastikan apinya tahan angin laut… ternyata nafasku lebih kuat dari angin!',
+          },
+          {
+            type: 'narration',
+            text: 'Mbok Sari tertawa renyah bersama Gareng dan Petruk. Semar ikut tersenyum hangat.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            text: 'Bagus, Gong. Berarti lentera ini cukup kuat untuk pantai, asal tidak ditiup langsung oleh orang yang sedang bersemangat.',
+          },
+        ],
+      },
+      {
+        number: 21,
+        label: 'ADEGAN 21',
+        title: 'Pasar Malam Tanpa Sewa',
+        setting: 'Lapangan tepi pantai Teluk Teduh, malam hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan21_pasar_malam_cahaya_1798806405977.jpg',
+          alt: 'Lapangan pantai Teluk Teduh bersinar meriah oleh lentera batok kelapa gantung, warga berdagang ikan dan batik di atas tikar, Petruk menggantung satu lentera lagi, Bagong membawa nampan ikan bakar, dan Semar mengundang Juragan Karta yang tertegun di samping lapak besinya yang sepi',
+          caption: 'Ilustrasi 3D Lanjutan · Pasar malam cahaya buatan warga di tepi pantai Teluk Teduh.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'JURAGAN KARTA',
+              text: 'Tidak ada yang menyewa lapak besiku… tapi seluruh pantai justru lebih terang dari biasanya.',
+              position: 'top-right',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Tidak ada yang perlu membeli bulan kalau semua orang mau berbagi cahaya kecilnya.',
+              position: 'bottom-left',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Malam itu tepi pantai Teluk Teduh berubah hangat. Puluhan lentera batok kelapa dan bambu bergelantungan di tali silang di atas tikar dagangan warga—ikan segar, tenun batik, dan jajanan hangat. Di sudut kanan, Juragan Karta berdiri terpana di samping lapak lampu besinya yang kosong.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'menggantung satu lentera terakhir sambil tersenyum',
+            text: 'Nah, pas! Sekarang terang dari ujung dermaga sampai tikar terakhir.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'melangkah bangga membawa nampan ikan bakar mengepul',
+            text: 'Permisi, Juragan! Ikannya masih hangat, harganya jujur, tidak pakai sewa tiang besi. Mau ikut duduk?',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'JURAGAN KARTA',
+            stageDirection: 'menatap sekeliling dengan suara pelan',
+            text: 'Tidak ada yang menyewa lapak besiku… tapi seluruh pantai justru lebih terang dari biasanya.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'membuka gulungan catatan dengan tenang',
+            text: 'Malam ini dua puluh empat lapak warga terbuka tanpa utang sewa. Pembeli pun berani datang lagi.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'mengulurkan tangan ramah mempersilakan duduk',
+            text: 'Mari duduk, Juragan. Tidak ada yang perlu membeli bulan kalau semua orang mau berbagi cahaya kecilnya. Lampu besi Tuan pun tetap boleh menyala—asal untuk menerangi, bukan memagari.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'babak-9',
+    roman: 'BABAK IX',
+    title: 'Benih untuk Musim Depan',
+    summary: 'Tiga kampung kini saling menjaga. Semar, Gareng, Petruk, dan Bagong berlayar pulang membawa benih persahabatan, mengajar anak-anak di bawah pohon beringin, lalu beristirahat di beranda rumah sederhana.',
+    coverImage: '/src/assets/images/adegan24_beranda_sederhana_1798806407871.jpg',
+    coverAlt: 'Semar, Gareng, Petruk, dan Bagong duduk hangat di beranda rumah bambu sederhana saat senja ungu-jingga dikelilingi kunang-kunang dan sawah keemasan',
+    isContinuation: true,
+    scenes: [
+      {
+        number: 22,
+        label: 'ADEGAN 22',
+        title: 'Perahu Layar Fajar',
+        setting: 'Perahu kayu di sungai muara, pagi hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan22_perahu_layar_fajar_1798806407026.jpg',
+          alt: 'Di atas perahu cadik kayu yang melaju di sungai berkabut fajar, Semar duduk tenang di haluan, Gareng melindungi gulungan catatan dari percikan air, Bagong tertawa melihat ikan melompat sambil memegang kue, dan Petruk mengemudikan kemudi di buritan',
+          caption: 'Ilustrasi 3D Lanjutan · Pelayaran pulang membawa benih dan lentera antarkampung.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'BAGONG',
+              text: 'Lihat ikannya melompat, Kang! Sepertinya ia ikut mengantar bekal pulang.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Tiga kampung yang saling menitipkan benih dan lentera jauh lebih kuat daripada satu benteng istana.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Fajar keemasan menyinari sungai muara. Perahu kayu cadik membawa karung benih, bakul ikan asin, dan tumpukan lentera batok kelapa—buah tangan saling tukar antara Teluk Teduh, Banyu Kering, dan Karang Tirta.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'mengangkat gulungan tinggi-tinggi menghindari percikan air',
+            text: 'Pelan sedikit, Truk! Kalau tinta arangku basah, hilang semua daftar benih dari Pak Bambang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'tertawa di belakang kemudi bambu',
+            text: 'Tenang, Reng. Aku bukan cuma jago menguping di taman istana—mengemudikan perahu juga lihai!',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'menunjuk ikan perak yang melompat di samping perahu',
+            text: 'Lihat ikannya melompat, Kang! Sepertinya ia ikut mengantar bekal pulang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'tersenyum lembut memandang kabut pagi di depan haluan',
+            text: 'Tiga kampung yang saling menitipkan benih dan lentera jauh lebih kuat daripada satu benteng istana. Jaga catatan itu baik-baik, Reng.',
+          },
+        ],
+      },
+      {
+        number: 23,
+        label: 'ADEGAN 23',
+        title: 'Pelataran Sekolah Alam Beringin',
+        setting: 'Bawah pohon beringin Karang Tirta, siang hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan23_sekolah_beringin_1798806407415.jpg',
+          alt: 'Di bawah pohon beringin Karang Tirta yang rindang dan ceria, Semar menyerahkan pot bibit padi kepada anak perempuan, Gareng mengajar menulis di sabak kayu, Petruk menunjukkan peta sungai, dan Bagong menghibur anak-anak hingga tertawa',
+          caption: 'Ilustrasi 3D Lanjutan · Pohon beringin kini menjadi tempat belajar dan berbagi benih.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'PETRUK',
+              text: 'Lihat jalur sungai ini—dari Karang Tirta sampai pantai, tidak ada lagi kampung yang terputus.',
+              position: 'top-right',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Rawat satu tunas kecil ini bersama-sama, supaya kelak kalian tak perlu takut pada musim kering.',
+              position: 'bottom-left',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Siang rindang di bawah pohon beringin Karang Tirta—tempat yang dulu menyimpan keluhan, kini dipenuhi tawa anak-anak dari tiga kampung. Orang tua dan warga menonton bangga dari belakang.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'menuntun dua anak menulis di sabak kayu',
+            text: 'Menulis yang jujur dimulai dari angka yang tidak dilebih-lebihkan, Nak. Biar siapa pun yang membaca bisa percaya.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'membentangkan peta lukisan sungai dan perbukitan',
+            text: 'Lihat jalur sungai ini—dari Karang Tirta, Banyu Kering, sampai pantai Teluk Teduh, tidak ada lagi kampung yang terputus.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'menggerakkan kedua tangan lucu meniru wayang',
+            text: 'Dan pelajaran yang paling penting hari ini: jangan lupa makan siang sebelum belajar menghitung!',
+          },
+          {
+            type: 'narration',
+            text: 'Anak-anak terbahak riang. Semar berlutut lembut menyerahkan pot tanah liat berisi tunas padi hijau kepada seorang gadis kecil.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'tersenyum penuh harap',
+            text: 'Rawat satu tunas kecil ini bersama-sama, Nak, supaya kelak kalian tumbuh tahu bahwa keadilan selalu dimulai dari mau berbagi.',
+          },
+        ],
+      },
+      {
+        number: 24,
+        label: 'ADEGAN 24',
+        title: 'Beranda Rumah Sederhana',
+        setting: 'Beranda rumah bambu sederhana, senja hari',
+        visual: {
+          kind: 'image',
+          src: '/src/assets/images/adegan24_beranda_sederhana_1798806407871.jpg',
+          alt: 'Di beranda rumah bambu sederhana menghadap sawah keemasan saat senja lavender dan kunang-kunang, Semar menyeruput teh hangat, Gareng mengikat pita pada gulungan catatan penuh, Petruk tertawa santai, dan Bagong tersenyum memegang pisang rebus',
+          caption: 'Ilustrasi 3D Lanjutan · Penutup Babak IX — Kembali ke rumah sederhana di tepi sawah.',
+          objectPosition: 'center center',
+          highlightBubbles: [
+            {
+              speaker: 'PETRUK',
+              text: 'Jangan buru-buru mengikat gulungan baru terlalu jauh, Reng. Besok pagi mungkin ada kurir lagi.',
+              position: 'top-left',
+            },
+            {
+              speaker: 'SEMAR',
+              text: 'Harta paling tenang bukanlah istana yang tinggi, melainkan pulang dengan hati ringan dan warga yang bisa tersenyum.',
+              position: 'bottom-right',
+            },
+          ],
+        },
+        entries: [
+          {
+            type: 'narration',
+            text: 'Senja lembut berwarna ungu dan keemasan di atas hamparan sawah. Di tangga beranda rumah bambu sederhana, empat pasang sandal usang berjajar rapi. Semar, Gareng, Petruk, dan Bagong duduk hangat di atas tikar pandan ditemani satu lampu minyak, teko tanah liat, dan sepiring pisang rebus.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'GARENG',
+            stageDirection: 'mengikat pita kain pada gulungan yang sudah penuh, tersenyum lega',
+            text: 'Satu gulungan selesai dicatat rapi, Kek. Sudah kutambahkan dua gulungan kosong di sebelahnya.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'PETRUK',
+            stageDirection: 'menyandarkan kepala santai sambil tertawa kecil',
+            text: 'Jangan disimpan terlalu jauh, Reng. Besok pagi jangan-jangan ada kurir mengetuk tangga lagi.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'BAGONG',
+            stageDirection: 'mengupas pisang rebus hangat dengan senyum puas',
+            text: 'Kalau mengetuknya pagi-pagi setelah sarapan, aku siap berangkat. Tapi jangan pas pisang ini baru setengah dikunyah.',
+          },
+          {
+            type: 'dialogue',
+            speaker: 'SEMAR',
+            stageDirection: 'menghirup teh hangat sambil memandang kunang-kunang di sawah',
+            text: 'Harta paling tenang bukanlah istana yang tinggi, Ngger, melainkan pulang dengan hati ringan dan meninggalkan setiap kampung lebih terang daripada saat kita datang.',
+          },
+          {
+            type: 'narration',
+            text: 'Kunang-kunang menari tenang di atas padi yang mulai menguning. Tawa sederhana keempatnya menyatu dengan angin sore.',
+          },
+          {
+            type: 'narration',
+            text: '— BERSAMBUNG —',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const CHARACTER_PROFILES: CharacterProfile[] = [
